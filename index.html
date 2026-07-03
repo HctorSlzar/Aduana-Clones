@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PDF de Acuse de Cita</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+
+            <img src="img/cerrado.png" class="logo-small">
+
+            <img src="img/abierto.png" class="logo-big">
+
+        </div>
+
+        <div class="menu">
+
+            <div class="item">
+
+                <i class="fa-solid fa-car"></i>
+
+                <span>Regularizaciones</span>
+
+            </div>
+
+        </div>
+
+        <button class="boton" id="toggleSidebar">
+
+            <i class="fa-solid fa-chevron-right"></i>
+
+        </button>
+
+    </aside>
+
+    <main class="contenido">
+
+        <header class="topbar">
+
+            <div></div>
+
+            <div class="usuario" id="usuarioMenu">
+
+                <div class="linea"></div>
+
+                <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" id="avatarBtn">
+
+                <div class="dropdown" id="dropdown">
+
+                    <div class="dropdown-item">
+
+                        <i class="fa-regular fa-user"></i>
+
+                        <span>Profile</span>
+
+                    </div>
+
+                    <div class="dropdown-item">
+
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+                        <span>Log out</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <section class="pagina">
+
+            <div class="volver">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                <span>Volver</span>
+
+            </div>
+
+            <div class="centro">
+
+                <h1>PDF de Acuse de Cita</h1>
+
+                <p>A continuación se descargará su acuse de regularización del vehículo.</p>
+
+            </div>
+
+        </section>
+
+        <footer>
+
+            Copyright © 2022
+
+        </footer>
+
+        <button class="subir">
+
+            <i class="fa-solid fa-angle-up"></i>
+
+        </button>
+
+    </main>
+
+</div>
+
+<script>
+
+const sidebar = document.getElementById("sidebar");
+const boton = document.getElementById("toggleSidebar");
+
+boton.onclick = function(){
+
+    sidebar.classList.toggle("abierto");
+
+    let icono = boton.querySelector("i");
+
+    if(sidebar.classList.contains("abierto")){
+
+        icono.classList.remove("fa-chevron-right");
+        icono.classList.add("fa-chevron-left");
+
+    }else{
+
+        icono.classList.remove("fa-chevron-left");
+        icono.classList.add("fa-chevron-right");
+
+    }
+
+}
+
+const avatarBtn = document.getElementById("avatarBtn");
+const dropdown = document.getElementById("dropdown");
+
+avatarBtn.onclick = function(e){
+
+    e.stopPropagation();
+
+    dropdown.classList.toggle("mostrar");
+
+}
+
+document.addEventListener("click", function(e){
+
+    if(!dropdown.contains(e.target) && e.target !== avatarBtn){
+
+        dropdown.classList.remove("mostrar");
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
