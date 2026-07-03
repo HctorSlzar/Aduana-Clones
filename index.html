@@ -21,7 +21,7 @@
 
     <aside class="sidebar" id="sidebar">
 
-        <div class="logo">
+        <div class="logo" onclick="window.location.href='login.html'">
 
             <img src="img/cerrado.png" class="logo-small">
 
@@ -31,7 +31,7 @@
 
         <div class="menu">
 
-            <div class="item">
+            <div class="item" onclick="window.location.href='login.html'">
 
                 <i class="fa-solid fa-car"></i>
 
@@ -67,15 +67,15 @@
 
                         <i class="fa-regular fa-user"></i>
 
-                        <span>Profile</span>
+                        <span>Perfil</span>
 
                     </div>
 
-                    <div class="dropdown-item">
+                    <div class="dropdown-item" onclick="window.location.href='login.html'">
 
                         <i class="fa-solid fa-arrow-right-from-bracket"></i>
 
-                        <span>Log out</span>
+                        <span>Cerrar sesión</span>
 
                     </div>
 
@@ -87,7 +87,7 @@
 
         <section class="pagina">
 
-            <div class="volver">
+            <div class="volver" onclick="window.location.href='login.html'">
 
                 <i class="fa-solid fa-arrow-left"></i>
 
@@ -126,7 +126,9 @@
 const sidebar = document.getElementById("sidebar");
 const boton = document.getElementById("toggleSidebar");
 
-boton.onclick = function(){
+boton.onclick = function(e){
+
+    e.stopPropagation();
 
     sidebar.classList.toggle("abierto");
 
