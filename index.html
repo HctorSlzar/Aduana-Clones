@@ -2,173 +2,128 @@
 <html lang="es">
 
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>PDF de Acuse de Cita</title>
 
-    <link rel="stylesheet" href="style.css">
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css?family=Nunito:300,400,600,700,800&family=Montserrat:400,500&display=swap">
     <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
 <div class="contenedor">
 
+    <!-- Sidebar izquierdo -->
     <aside class="sidebar" id="sidebar">
 
         <div class="logo" onclick="window.location.href='login.html'">
-
-            <img src="img/cerrado.png" class="logo-small">
-
-            <img src="img/abierto.png" class="logo-big">
-
+            <img src="img/cerrado.png" class="logo-small" alt="ADUANAS">
+            <img src="img/abierto.png" class="logo-big"  alt="ADUANAS - Agencia Nacional de Aduanas de México">
         </div>
 
         <div class="menu">
-
-            <div class="item" onclick="window.location.href='login.html'">
-
-                <i class="fa-solid fa-car"></i>
-
+            <div class="item" onclick="window.location.href='index.html'">
+                <img src="img/carro.jpeg" class="icono-carro" alt="">
                 <span>Regularizaciones</span>
-
             </div>
-
         </div>
 
-        <button class="boton" id="toggleSidebar">
-
+        <button class="boton" id="toggleSidebar" aria-label="Abrir/cerrar menú">
             <i class="fa-solid fa-chevron-right"></i>
-
         </button>
 
     </aside>
 
+    <!-- Contenido principal -->
     <main class="contenido">
 
+        <!-- Topbar -->
         <header class="topbar">
-
             <div></div>
-
             <div class="usuario" id="usuarioMenu">
-
                 <div class="linea"></div>
-
-                <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" id="avatarBtn">
+                <img src="img/user.png" id="avatarBtn" alt="Perfil">
 
                 <div class="dropdown" id="dropdown">
-
                     <div class="dropdown-item">
-
-                        <i class="fa-regular fa-user"></i>
-
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="icono-dropdown" viewBox="0 0 16 16">
+                            <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/>
+                        </svg>
                         <span>Perfil</span>
-
                     </div>
-
+                    <div class="dropdown-divider"></div>
                     <div class="dropdown-item" onclick="window.location.href='login.html'">
-
-                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
-
+                        <img src="img/cerrar.jpeg" class="icono-dropdown" alt="">
                         <span>Cerrar sesión</span>
-
                     </div>
-
                 </div>
-
             </div>
-
         </header>
 
+        <!-- Página -->
         <section class="pagina">
-
-            <div class="volver" onclick="window.location.href='login.html'">
-
-                <i class="fa-solid fa-arrow-left"></i>
-
-                <span>Volver</span>
-
-            </div>
-
             <div class="centro">
-
+                <div class="volver" onclick="window.location.href='login.html'">
+                    <i class="fa-solid fa-arrow-left-long"></i>
+                    <span>&nbsp;Volver</span>
+                </div>
                 <h1>PDF de Acuse de Cita</h1>
-
                 <p>A continuación se descargará su acuse de regularización del vehículo.</p>
-
             </div>
-
         </section>
 
         <footer>
-
-            Copyright © 2022
-
+            <span>Copyright &copy; 2022</span>
         </footer>
-
-        <button class="subir">
-
-            <i class="fa-solid fa-angle-up"></i>
-
-        </button>
 
     </main>
 
 </div>
 
+<!-- Botón subir -->
+<button class="subir" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Subir">
+    <i class="fa-solid fa-angle-up"></i>
+</button>
+
 <script>
+    // Toggle sidebar
+    const sidebar = document.getElementById("sidebar");
+    const boton   = document.getElementById("toggleSidebar");
 
-const sidebar = document.getElementById("sidebar");
-const boton = document.getElementById("toggleSidebar");
+    boton.addEventListener("click", function(e){
+        e.stopPropagation();
+        sidebar.classList.toggle("abierto");
+        const icono = boton.querySelector("i");
+        if(sidebar.classList.contains("abierto")){
+            icono.classList.remove("fa-chevron-right");
+            icono.classList.add("fa-chevron-left");
+        } else {
+            icono.classList.remove("fa-chevron-left");
+            icono.classList.add("fa-chevron-right");
+        }
+    });
 
-boton.onclick = function(e){
+    // Dropdown avatar
+    const avatarBtn = document.getElementById("avatarBtn");
+    const dropdown  = document.getElementById("dropdown");
 
-    e.stopPropagation();
+    avatarBtn.addEventListener("click", function(e){
+        e.stopPropagation();
+        dropdown.classList.toggle("mostrar");
+    });
 
-    sidebar.classList.toggle("abierto");
-
-    let icono = boton.querySelector("i");
-
-    if(sidebar.classList.contains("abierto")){
-
-        icono.classList.remove("fa-chevron-right");
-        icono.classList.add("fa-chevron-left");
-
-    }else{
-
-        icono.classList.remove("fa-chevron-left");
-        icono.classList.add("fa-chevron-right");
-
-    }
-
-}
-
-const avatarBtn = document.getElementById("avatarBtn");
-const dropdown = document.getElementById("dropdown");
-
-avatarBtn.onclick = function(e){
-
-    e.stopPropagation();
-
-    dropdown.classList.toggle("mostrar");
-
-}
-
-document.addEventListener("click", function(e){
-
-    if(!dropdown.contains(e.target) && e.target !== avatarBtn){
-
-        dropdown.classList.remove("mostrar");
-
-    }
-
-});
-
+    document.addEventListener("click", function(e){
+        if(!dropdown.contains(e.target) && e.target !== avatarBtn){
+            dropdown.classList.remove("mostrar");
+        }
+    });
 </script>
 
 </body>
