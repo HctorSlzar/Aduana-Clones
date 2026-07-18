@@ -185,7 +185,7 @@ a{
 
 /* Topbar */
 .topbar{
-    height:78px;
+    height:70px;
     background:#10312B;
     display:flex;
     justify-content:space-between;
@@ -196,23 +196,23 @@ a{
 
 .usuario{
     display:flex;
-    align-items:center;
-    gap:22px;
+    align-items:right;
+    gap:39px;
     position:relative;
     margin-left:auto;
 }
 
 .linea{
     width:1px;
-    height:42px;
+    height:38px;
     background:#ffffff;
-    opacity:.55;
-    margin-left: 70px;
+    opacity:.95;
+    margin-left: 70px
 }
 
 .usuario img{
-    width:42px;
-    height:42px;
+    width:32px; 
+    height:32px;
     cursor:pointer;
     border-radius:50%;
     object-fit:cover;
@@ -224,7 +224,9 @@ a{
     position:absolute;
     top:60px;
     right:-8px;
-    min-width:200px;
+    height: 98px;
+    width: 155px;
+    min-width:155px;
     background:#ffffff;
     border:1px solid #e3e6f0;
     border-radius:.35rem;
@@ -237,6 +239,14 @@ a{
     animation:grow-in .18s ease-out;
 }
 
+.dropdown-item img{
+    width:18px;                   /* ← MODIFICADO: igual al SVG */
+    height:18px;                  /* ← MODIFICADO: igual al SVG */
+    object-fit:contain;
+    opacity:.55;                  /* ← MODIFICADO: hace que se vea más tenue */
+    flex-shrink:0;
+}
+
 .dropdown.mostrar{
     display:flex;
 }
@@ -245,8 +255,6 @@ a{
     0%{opacity:0;transform:scale(.9);}
     100%{opacity:1;transform:scale(1);}
 }
-
-#
 
 .dropdown-item{
     display:flex;
@@ -267,8 +275,8 @@ a{
 }
 
 .icono-dropdown{
-    width:24px;
-    height:24px;
+    width:18px;
+    height:18px;
     color: #d1d3e2;
     object-fit:contain;
     flex-shrink:0;
@@ -276,9 +284,9 @@ a{
 }
 
 .dropdown-divider{
-    height:1px;
+    height:2px;
     background:#e3e6f0;
-    margin:4px 0;
+    margin:0;
 }
 
 /* ============================================================
@@ -286,18 +294,20 @@ a{
    ============================================================ */
 .pagina{
     flex:1;
-    padding:28px 5% 40px;
+    padding:8px 22px 90px;
     background:#f8f9fc;
 }
 
 .volver{
     text-align:left;
-    margin-left: 230px;
+    margin-left:280px;
+    margin-top:-10px;
     gap:8px;
     color:#858796;
     font-size:20px;
     cursor:pointer;
     padding:6px 0;
+    padding-bottom: 12px;
     transition:color .2s;
 }
 
@@ -307,7 +317,7 @@ a{
 
 .centro{
     text-align:center;
-    padding:40px 20px 60px;
+    padding:22px 40px 140px;
     background:#f3f3f3;
     border-radius:2px;
 }
@@ -317,7 +327,7 @@ a{
     font-size:34px;
     font-weight:400;
     color:#691C32;
-    margin-bottom:14px;
+    margin-bottom:10px;
     letter-spacing:.2px;
 }
 

@@ -17,33 +17,32 @@
 
 .login-card{
     width:100%;
-    max-width:840px;
+    max-width:730px;
     background:#fff;
     border-radius:6px;
     box-shadow:0 15px 40px rgba(0,0,0,.22);
-    padding:55px 55px 40px;
+    padding:48px 48px 55px;
 }
 
 .login-card h1{
     text-align:center;
     color:#691C32;           /* guinda ANAM */
     font-family:"Montserrat","Nunito",serif;
-    font-size:30px;
+    font-size:24px;
     font-weight:400;
-    margin-bottom:35px;
+    margin-bottom:30px;
     letter-spacing:.3px;
 }
 
 .login-input{
     width:100%;
-    height:56px;
+    height:49px;
     border:1px solid #d8dceb;
     border-radius:30px;
-    padding:0 22px;
-    font-size:15px;
-    color:#444;
+    padding:0 20px;
+    font-size:12px;
     outline:none;
-    margin-bottom:18px;
+    margin-bottom:16px;
     transition:border-color .2s,box-shadow .2s;
 }
 
@@ -58,12 +57,12 @@
 
 .login-boton{
     width:100%;
-    height:48px;
+    height:42px;
     border:none;
     border-radius:30px;
     background:#691C32;
     color:#fff;
-    font-size:15px;
+    font-size:12px;
     font-weight:600;
     cursor:pointer;
     letter-spacing:.3px;
